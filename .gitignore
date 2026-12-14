@@ -6,6 +6,10 @@ build/nsis-3.10/
 build/payload/
 build/out/
 build/seatest/
+
+# Built executables and installer output
+*.exe
+
 *.log
 .env
 .DS_Store
