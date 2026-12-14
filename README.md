@@ -41,11 +41,24 @@ cd ../server && npm start       # پورت 8080
 
 ## ساخت نصب‌کننده
 
-جزئیات در `build/BUILD.md`:
+جزئیات در `build/BUILD.md`. دستورهای کامل (از پوشه `build`):
 
-1. `web` را بسازید (`npm run build`).
-2. سرور را با esbuild باندل کنید و با Node SEA یک exe بسازید (`build-server-exe.ps1`).
-3. `makensis build/installer.nsi` → `Setup-CMMS-Plant.exe`.
+```bash
+mkdir -p seatest payload
+esbuild ../server/index.js --bundle --platform=node --format=cjs --outfile=seatest/server.cjs '--external:node:*'
+node --experimental-sea-config sea-config.json
+cp "$(which node)" seatest/CMMS-Plant-Server.exe
+../server/node_modules/.bin/postject seatest/CMMS-Plant-Server.exe NODE_SEA_BLOB seatest/sea-prep.blob \
+  --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
+
+# payload: exe + web/dist + docs + tools
+cp seatest/CMMS-Plant-Server.exe payload/
+cp -r ../web/dist payload/web/dist
+cp -r ../docs/. payload/docs/
+cp -r ../tools/. payload/tools/
+
+makensis installer.nsi        # → Setup-CMMS-Plant.exe
+```
 
 نصب‌کننده پورت 8080 را در فایروال باز می‌کند، یک Scheduled Task برای اجرای خودکار با ویندوز می‌سازد و داده را در
 `C:\ProgramData\CMMS Plant Server\data` نگه می‌دارد.
