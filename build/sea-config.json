@@ -1,0 +1,7 @@
+{
+  "main": "seatest/server.cjs",
+  "output": "seatest/sea-prep.blob",
+  "disableExperimentalSEAWarning": true,
+  "useSnapshot": false,
+  "useCodeCache": false
+}

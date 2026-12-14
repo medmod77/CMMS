@@ -31,7 +31,6 @@ RequestExecutionLevel admin
 SetCompressor /SOLID lzma
 ShowInstDetails show
 SetOverwrite try
-SetDatablockCreateSkipChecksums
 
 VIProductVersion "1.0.0.0"
 VIAddVersionKey /LANG=1033 "ProductName"     "${APPNAME}"
