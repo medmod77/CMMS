@@ -1,0 +1,13 @@
+{
+  "name": "cmms-plant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CMMS Plant Server - Tose Peyvand",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev:server": "node --watch server/index.js",
+    "dev:web": "npm --prefix web run dev",
+    "build:web": "npm --prefix web run build",
+    "typecheck:web": "npm --prefix web run lint"
+  }
+}

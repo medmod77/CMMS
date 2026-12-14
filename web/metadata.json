@@ -1,0 +1,8 @@
+{
+  "name": "CMMS Factory Maintenance",
+  "description": "سیستم جامع تعمیرات و نگهداری ماشین‌آلات کارخانه",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

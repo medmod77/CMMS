@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "سامانه جامع نت کارخانه (CMMS)",
+  "short_name": "سامانه نت",
+  "description": "سامانه پایش هوشمند تجهیزات، انبار قطعات، دستور کارهای نت و ثبت آفلاین سوابق تعمیرات",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#4338ca",
+  "icons": [
+    {
+      "src": "/assets/aistudio/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/aistudio/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

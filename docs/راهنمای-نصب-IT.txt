@@ -1,0 +1,146 @@
+راهنمای نصب سامانه نت - شرکت توس پیوند
+========================================
+برای: واحد IT
+سیستم عامل: Windows Server 2025
+
+خلاصه فنی
+----------
+- نرم‌افزار: CMMS Plant Server (سامانه مدیریت نگهداری و تعمیرات)
+- نوع: Node.js Single Executable Application (SEA)
+- پورت: 8080 (TCP)
+- حجم: 23.4 مگابایت
+- پیش‌نیاز: هیچ (Node runtime داخل exe است)
+- دیتابیس: فایل JSON (نیازی به SQL Server/MySQL نیست)
+- محل داده: C:\ProgramData\CMMS Plant Server\data
+- اجرای خودکار: Windows Task Scheduler (ONSTART، تاخیر 20 ثانیه)
+
+
+پیش‌نیازها
+-----------
+هیچ پیش‌نیازی لازم نیست:
+  ✗ Visual C++ Redistributable
+  ✗ .NET Framework
+  ✗ Node.js
+  ✗ SQL Server / MySQL / PostgreSQL
+  ✗ IIS
+
+فقط Windows Server 2025 (64-bit) کافی است.
+
+
+مراحل نصب
+----------
+1. فایل Setup-CMMS-Plant.exe را روی سرور کپی کنید.
+
+2. راست‌کلیک → Run as administrator
+   اگر SmartScreen هشدار داد: More info → Run anyway
+   (نرم‌افزار امضای دیجیتال ندارد)
+
+3. در صفحه نصب سه گزینه:
+   ☑ باز کردن پورت 8080 در فایروال     ← الزامی
+   ☑ اجرای خودکار با روشن شدن ویندوز   ← الزامی
+   ☑ میان‌بر روی دسکتاپ               ← اختیاری
+
+4. Install را بزنید. نصب کمتر از 30 ثانیه طول می‌کشد.
+
+5. تست اولیه:
+   مرورگر سرور → http://localhost:8080
+   ورود: admin / admin123
+   فوراً رمز admin را از منوی «مدیریت کاربران» تغییر دهید.
+
+6. آدرس شبکه:
+   ipconfig → IPv4 Address (مثلاً 192.168.1.50)
+   آدرس برای کاربران: http://192.168.1.50:8080
+
+
+تنظیمات فایروال
+----------------
+نصب‌کننده به‌صورت خودکار این قانون را اضافه می‌کند:
+  نام: CMMS Plant Server
+  پورت: 8080 TCP
+  جهت: Inbound
+  عمل: Allow
+
+اگر بعداً نیاز به بررسی دستی بود:
+  netsh advfirewall firewall show rule name="CMMS Plant Server"
+
+
+اجرای خودکار
+-------------
+نصب‌کننده یک Scheduled Task می‌سازد:
+  نام: CMMS Plant Server
+  تریگر: At startup (تاخیر 20 ثانیه)
+  کاربر: SYSTEM
+  سطح: Highest
+
+بررسی:
+  schtasks /Query /TN "CMMS Plant Server" /V /FO LIST
+
+
+محل فایل‌ها بعد از نصب
+-----------------------
+برنامه:
+  C:\Program Files\CMMS Plant Server\CMMS-Plant-Server.exe
+  C:\Program Files\CMMS Plant Server\web\dist\  (فایل‌های وب)
+
+داده (پشتیبان‌گیری از اینجا):
+  C:\ProgramData\CMMS Plant Server\data\
+    ├── users.json
+    ├── equipment.json
+    ├── work-orders.json
+    └── ...
+
+لاگ:
+  خروجی استاندارد به Event Viewer نمی‌رود.
+  برای دیباگ: اجرای دستی exe از Command Prompt.
+
+
+پشتیبان‌گیری
+-------------
+روزانه/هفتگی از این پوشه کپی بگیرید:
+  C:\ProgramData\CMMS Plant Server\data\
+
+بازیابی: توقف سرویس → جایگزینی پوشه → شروع مجدد.
+
+
+حذف نصب
+--------
+Control Panel → Programs → CMMS Plant Server → Uninstall
+یا:
+  C:\Program Files\CMMS Plant Server\Uninstall.exe
+
+داده در ProgramData باقی می‌ماند (عمدی، برای جلوگیری از حذف تصادفی).
+
+
+مشکلات رایج
+------------
+1. «Port 8080 already in use»
+   Task Manager → CMMS-Plant-Server.exe → End Task
+   یا: netstat -ano | findstr :8080
+
+2. کاربران شبکه وصل نمی‌شوند
+   - فایروال: netsh advfirewall firewall show rule name="CMMS Plant Server"
+   - اگر قانون نیست، نصب‌کننده را دوباره با تیک فایروال اجرا کنید
+   - Ping از کلاینت به سرور را تست کنید
+
+3. سرویس بعد از ری‌استارت بالا نمی‌آید
+   schtasks /Query /TN "CMMS Plant Server"
+   اگر نیست: نصب‌کننده را دوباره اجرا کنید
+
+4. SmartScreen / Windows Defender بلاک می‌کند
+   راست‌کلیک روی exe → Properties → Unblock → OK
+   یا: Add exclusion در Windows Defender برای پوشه نصب
+
+
+اطلاعات ورود اولیه
+-------------------
+نام کاربری: admin
+رمز عبور: admin123
+
+⚠️ فوراً بعد از نصب تغییر دهید.
+
+
+خلاصه یک‌خطی برای تکنسین
+--------------------------
+Setup-CMMS-Plant.exe → Run as admin → هر سه تیک → Install →
+http://localhost:8080 → admin/admin123 → تغییر رمز →
+ipconfig → آدرس IP:8080 را به کاربران بدهید.
